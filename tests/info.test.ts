@@ -66,6 +66,7 @@ describe('waste calendar', () => {
   it('parses the calendar file shipped in public/', () => {
     const pickups = parseWasteCalendar(readFileSync('public/abfuhrtermine.ics', 'utf8'));
     expect(pickups.length).toBeGreaterThan(0);
-    expect(pickups.every((p) => p.kind !== 'other')).toBe(true);
+    expect(new Set(pickups.map((p) => p.kind))).toEqual(new Set(['residual', 'paper', 'yellow', 'other']));
+    expect(pickups.some((p) => p.date.startsWith('2027'))).toBe(true);
   });
 });
